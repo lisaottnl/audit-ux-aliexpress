@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport d'audit UX/UI & Accessibilité — AliExpress — Lisa Ottonelli</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;color:#111827;font-size:15px;line-height:1.75;background:#fff}
+.doc{max-width:820px;margin:0 auto;padding:3rem 2rem 6rem}
+h1{font-size:26px;font-weight:600;margin:3rem 0 .5rem;padding-bottom:.6rem;border-bottom:2px solid #E5E7EB;color:#111827}
+h2{font-size:17px;font-weight:600;margin:2rem 0 .6rem;color:#111827}
+h3{font-size:15px;font-weight:600;margin:1.4rem 0 .4rem;color:#374151}
+p{margin:.5rem 0;color:#4B5563;font-size:14px}
+.num{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.08em;margin-right:8px;font-weight:500}
+.cover{text-align:center;padding:4rem 0 3rem;border-bottom:1px solid #F3F4F6;margin-bottom:3rem}
+.cover-eyebrow{font-size:11px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.5rem}
+.cover-title{font-size:40px;font-weight:600;line-height:1.15;margin-bottom:.2rem;color:#111827}
+.cover-sub{font-size:26px;font-weight:400;color:#E52626;margin-bottom:1.5rem}
+.cover-desc{font-size:13px;color:#6B7280;margin:.2rem 0}
+.meta-grid{display:inline-grid;grid-template-columns:auto 1fr;gap:5px 24px;margin-top:1.5rem;background:#F9FAFB;border:1px solid #F3F4F6;border-radius:10px;padding:1rem 1.5rem;text-align:left}
+.meta-k{font-size:12px;color:#9CA3AF;font-weight:500}
+.meta-v{font-size:12px;color:#374151}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:13px}
+th{background:#F9FAFB;font-weight:600;text-align:left;padding:9px 14px;border:1px solid #E5E7EB;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6B7280}
+td{padding:9px 14px;border:1px solid #E5E7EB;color:#374151;vertical-align:top}
+tr:nth-child(even) td{background:#FAFAFA}
+.tag{display:inline-block;padding:2px 9px;border-radius:5px;font-size:11px;font-weight:600}
+.tag-red{background:#FEF2F2;color:#DC2626}
+.tag-orange{background:#FFF7ED;color:#C05621}
+.tag-green{background:#F0FDF4;color:#16A34A}
+.tag-blue{background:#EFF6FF;color:#2563EB}
+.tag-gray{background:#F3F4F6;color:#6B7280}
+.callout{border-left:3px solid #BFDBFE;background:#EFF6FF;padding:10px 16px;border-radius:0 8px 8px 0;margin:1rem 0;font-size:13px;color:#1E40AF}
+.callout.warn{border-color:#FCA5A5;background:#FEF2F2;color:#991B1B}
+.callout.ok{border-color:#86EFAC;background:#F0FDF4;color:#166534}
+.callout.note{border-color:#FCD34D;background:#FFFBEB;color:#92400E}
+.scores{display:grid;gap:10px;margin:1.25rem 0}
+.s4{grid-template-columns:repeat(4,1fr)}.s3{grid-template-columns:repeat(3,1fr)}
+.sc{border-radius:10px;padding:1rem;text-align:center}
+.sc .n{font-size:36px;font-weight:600;line-height:1}
+.sc .l{font-size:11px;margin-top:5px;font-weight:500}
+.sc-red{background:#FEF2F2;color:#DC2626}
+.sc-gray{background:#F3F4F6;color:#6B7280}
+.sc-orange{background:#FFF7ED;color:#C05621}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0}
+.swot-box{border-radius:10px;padding:1rem 1.25rem}
+.swot-box li{list-style:none;font-size:13px;color:#374151;padding:2px 0}
+.swot-box li::before{content:"· ";color:#9CA3AF}
+.swot-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.sf{background:#F0FDF4}.sf .swot-title{color:#15803D}
+.sw{background:#FEF2F2}.sw .swot-title{color:#DC2626}
+.so{background:#EFF6FF}.so .swot-title{color:#2563EB}
+.st{background:#FFFBEB}.st .swot-title{color:#C05621}
+.divider{border:none;border-top:1px solid #F3F4F6;margin:2.5rem 0}
+.persona-card{border:1px solid #E5E7EB;border-radius:12px;padding:1.25rem 1.5rem;margin:1rem 0}
+.persona-name{font-size:16px;font-weight:600;margin-bottom:.75rem}
+.page-header{background:#F9FAFB;border-radius:12px;padding:1rem 1.5rem;margin:2.5rem 0 1.25rem;display:flex;justify-content:space-between;align-items:center;border:1px solid #E5E7EB}
+.page-header .ph-t{font-size:18px;font-weight:600}.page-header .ph-d{font-size:12px;color:#9CA3AF;margin-top:3px}
+.page-header .big{font-size:28px;font-weight:600;color:#DC2626;text-align:right}.page-header .lbl{font-size:11px;color:#9CA3AF}
+.crit{border:1px solid #E5E7EB;border-radius:10px;padding:1rem 1.25rem;margin:.75rem 0}
+.crit-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+.crit-name{font-size:14px;font-weight:600}
+.crit-sub{font-size:11px;color:#9CA3AF;margin-top:2px}
+.badge-bloquant{background:#FEE2E2;color:#991B1B;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.badge-majeur{background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.badge-mineur{background:#EFF6FF;color:#1D4ED8;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.pts{list-style:none;margin:.3rem 0}
+.pts li{padding:2px 0;font-size:13px;display:flex;gap:7px}
+.pts li .ico{flex-shrink:0;font-weight:700}
+.ok .ico{color:#16A34A}.ko .ico{color:#DC2626}
+.proof{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;padding:8px 12px;margin:.5rem 0;font-size:12px;font-family:monospace;color:#374151}
+.reco{border-left:2px solid #BFDBFE;background:#EFF6FF;padding:8px 12px;border-radius:0 6px 6px 0;margin-top:.75rem;font-size:12px;color:#1E40AF}
+ul.recomm{list-style:none;margin:.5rem 0}
+ul.recomm li{padding:5px 0;font-size:13px;color:#4B5563;display:flex;gap:8px}
+ul.recomm li::before{content:"→";color:#2563EB;flex-shrink:0;font-weight:600}
+.footer{text-align:center;margin-top:4rem;padding-top:1.5rem;border-top:1px solid #F3F4F6;font-size:11px;color:#9CA3AF}
+@media print{body{font-size:13px}.doc{padding:2rem}h1{page-break-before:always;margin-top:1.5rem}.cover h1{page-break-before:avoid}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- COVER -->
+<div class="cover">
+<div class="cover-eyebrow">École Supérieure du Digital · M1-2 User Experience · RNCP 36987 · Bloc 2</div>
+<div class="cover-title">Rapport d'audit UX/UI</div>
+<div class="cover-sub">&amp; accessibilité numérique</div>
+<div class="cover-desc">AliExpress · fr.aliexpress.com</div>
+<div class="cover-desc" style="color:#9CA3AF;font-style:italic">RGAA 4.1.2 · Bastien &amp; Scapin × Nielsen · Benchmark concurrentiel</div>
+<div class="meta-grid">
+<span class="meta-k">Autrice</span><span class="meta-v">Lisa Ottonelli</span>
+<span class="meta-k">Formation</span><span class="meta-v">ESD M1-2 · User Experience</span>
+<span class="meta-k">Date</span><span class="meta-v">Mai 2025</span>
+<span class="meta-k">Version</span><span class="meta-v">v1.0 Final</span>
+<span class="meta-k">Outil ARA</span><span class="meta-v">ara.numerique.gouv.fr · RGAA 4.1.2</span>
+<span class="meta-k">Rapport ARA</span><span class="meta-v">WiRVe9RjXv-6se7pKNK62</span>
+</div>
+</div>
+
+<!-- 01 INTRO -->
+<h1><span class="num">01</span>Introduction</h1>
+<p>AliExpress a transposé son interface en Europe sans adaptation design. Densité visuelle extrême, badges omniprésents, urgences artificielles : des héritages culturels qui signifient abondance en Asie, mais génèrent surcharge et méfiance chez l'utilisateur européen.</p>
+<p style="margin-top:.5rem">Pendant longtemps, cette friction était acceptable : AliExpress occupait seul le segment des prix imbattables. Ce contexte a changé. L'arrivée de Temu et le cadre réglementaire européen (DSA, RGPD, European Accessibility Act) imposent une transformation urgente.</p>
+<div class="callout" style="margin-top:1rem">Périmètre : pages Accueil · Panier · Deal du Jour · Page Produit · RGAA 4.1.2 · Bastien &amp; Scapin × Nielsen · Benchmark (Amazon, Cdiscount, Temu, Wish)</div>
+<div class="callout note" style="margin-top:.5rem">Point structurant : AliExpress repose sur un rendu 100 % JavaScript côté client (CSR / React). Le HTML statique livré par le serveur est quasi-vide. Cela aggrave mécaniquement tous les critères RGAA liés aux images, scripts, structuration et formulaires.</div>
+
+<hr class="divider">
+<!-- 02 PRÉSENTATION -->
+<h1><span class="num">02</span>Présentation d'AliExpress</h1>
+<table><tr><th>Indicateur</th><th>Valeur</th></tr>
+<tr><td>Fondation</td><td>2010 · Groupe Alibaba · Shenzhen</td></tr>
+<tr><td>Modèle</td><td>Marketplace B2C cross-border, vendeurs tiers</td></tr>
+<tr><td>Catalogue</td><td>100 M+ références · 40 catégories</td></tr>
+<tr><td>Audience France</td><td>~15 M visiteurs/mois uniques (2024)</td></tr>
+<tr><td>Principaux concurrents</td><td>Amazon · Temu · Cdiscount · Shein · Wish</td></tr>
+<tr><td>Architecture technique</td><td>Rendu côté client (CSR) via React · contenu injecté dynamiquement</td></tr></table>
+
+<hr class="divider">
+<!-- 03 MÉTHODOLOGIE -->
+<h1><span class="num">03</span>Méthodologie</h1>
+<table><tr><th>Méthode</th><th>Référentiel</th><th>Périmètre</th></tr>
+<tr><td>Audit RGAA avec ARA</td><td>RGAA version 4.1.2</td><td>4 pages · 125 critères évalués</td></tr>
+<tr><td>Évaluation heuristique</td><td>Nielsen × Bastien &amp; Scapin</td><td>Ensemble de l'interface</td></tr>
+<tr><td>Inspection code source</td><td>DevTools Chrome · DOM live</td><td>HTML statique + rendu dynamique</td></tr>
+<tr><td>Test de contraste</td><td>WCAG 2.2 AA (ratio 4,5:1)</td><td>Textes, CTA, badges, liens footer</td></tr>
+<tr><td>Benchmark</td><td>Analyse comparative</td><td>Amazon · Cdiscount · Temu · Wish</td></tr>
+<tr><td>Analyse RGPD</td><td>Référentiel CNIL</td><td>Cookies · Politique de confidentialité</td></tr></table>
+
+<hr class="divider">
+<!-- 04 RÉSULTATS ARA -->
+<h1><span class="num">04</span>Résultats ARA · RGAA 4.1.2</h1>
+<p>Source : rapport Lisa Ottonelli · ara.numerique.gouv.fr · référence WiRVe9RjXv-6se7pKNK62</p>
+<div class="scores s4">
+<div class="sc sc-red"><div class="n">17</div><div class="l">Critères non conformes</div></div>
+<div class="sc sc-gray"><div class="n">0</div><div class="l">Critères conformes</div></div>
+<div class="sc sc-gray"><div class="n">8</div><div class="l">Non applicables</div></div>
+<div class="sc sc-orange"><div class="n">5</div><div class="l">Critères bloquants</div></div>
+</div>
+<div class="callout warn">0 % de conformité RGAA sur l'échantillon. 5 critères classés "bloquants" empêchent concrètement certaines personnes d'accéder au service.</div>
+
+<h2>Répartition par page</h2>
+<table><tr><th>Page</th><th>Conformes</th><th>Non conformes</th><th>Total</th><th>Taux NC</th></tr>
+<tr><td>Accueil</td><td style="color:#16A34A;font-weight:600">9</td><td style="color:#DC2626;font-weight:600">6</td><td>15</td><td><span class="tag tag-orange">40 %</span></td></tr>
+<tr><td>Panier</td><td style="color:#16A34A;font-weight:600">6</td><td style="color:#DC2626;font-weight:600">10</td><td>16</td><td><span class="tag tag-red">63 %</span></td></tr>
+<tr><td>Deal du Jour</td><td style="color:#16A34A;font-weight:600">1</td><td style="color:#DC2626;font-weight:600">13</td><td>14</td><td><span class="tag tag-red">93 %</span></td></tr>
+<tr><td>Page Produit</td><td style="color:#16A34A;font-weight:600">8</td><td style="color:#DC2626;font-weight:600">8</td><td>16</td><td><span class="tag tag-orange">50 %</span></td></tr></table>
+
+<h2>Répartition par thématique RGAA</h2>
+<table><tr><th>Thématique</th><th>C</th><th>NC</th><th>NA</th><th>Statut</th></tr>
+<tr><td>1. Images</td><td>0</td><td style="color:#DC2626">1</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>2. Couleurs</td><td>0</td><td style="color:#DC2626">1</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>3. Multimédia</td><td>0</td><td style="color:#DC2626">1</td><td>1</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>4. Tableaux</td><td>0</td><td>0</td><td>2</td><td><span class="tag tag-gray">NA</span></td></tr>
+<tr><td>5. Liens</td><td>0</td><td style="color:#DC2626">2</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>6. Scripts</td><td>0</td><td style="color:#DC2626">2</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>7. Éléments obligatoires</td><td>0</td><td style="color:#DC2626">3</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>8. Structuration</td><td>0</td><td style="color:#DC2626">1</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>9. Présentation</td><td>0</td><td style="color:#DC2626">3</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>10. Formulaires</td><td>0</td><td style="color:#DC2626">1</td><td>5</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td>11. Navigation</td><td>0</td><td style="color:#DC2626">2</td><td>0</td><td><span class="tag tag-red">NC</span></td></tr>
+<tr><td><strong>Total</strong></td><td><strong>0</strong></td><td><strong style="color:#DC2626">17</strong></td><td><strong>8</strong></td><td><span class="tag tag-red">0 %</span></td></tr></table>
+
+<hr class="divider">
+<!-- 05 DÉTAIL ARA PAR PAGE -->
+<h1><span class="num">05</span>Détail des non-conformités RGAA par page</h1>
+
+<h2>Éléments transverses — 6 critères NC communs à toutes les pages</h2>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">1.1 · Images · Alternative textuelle</div><div class="crit-sub">Thématique 1 · Élément transverse</div></div><span class="badge-bloquant">Bloquant</span></div>
+<p>Les images porteuses d'information n'ont pas d'alternative textuelle permettant de les identifier. Les lecteurs d'écran sont incapables d'identifier le contenu visuel.</p>
+<div class="proof">Fiche produit : image coque téléphone sans alt descriptif. Pas d'alternative textuelle qui permettent d'identifier l'image.</div>
+<div class="reco">→ Ajouter un attribut alt descriptif sur chaque image produit. Automatiser depuis les données catalogue. Marquer les images décoratives alt="".</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">9.1 · Structuration · Utilisation appropriée des titres</div><div class="crit-sub">Thématique 9 · Élément transverse</div></div><span class="badge-mineur">Mineur</span></div>
+<p>L'information n'est pas structurée par une utilisation appropriée des titres. La hiérarchie H1 &gt; H2 &gt; H3 n'est pas respectée.</p>
+<div class="proof">Accueil : header placeholder vide (height:72px). h3 "Offres groupées" = h3 produit au même niveau. Section "Vous aimerez aussi" en h2 sans h1 parent. Arborescence invalide.</div>
+<div class="reco">→ Implémenter un h1 unique par page. Respecter la hiérarchie H1 &gt; H2 &gt; H3 sans sauts de niveaux.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">10.3 · Présentation · Compréhensibilité sans CSS</div><div class="crit-sub">Thématique 10 · Élément transverse</div></div><span class="badge-mineur">Mineur</span></div>
+<p>Sans feuilles de style, le contenu n'est plus compréhensible. L'architecture repose entièrement sur le CSS inline avec classes obfusquées.</p>
+<div class="proof">Classes obfusquées (eo_c8, nl_a0). Sans CSS : conteneurs (position:absolute, overflow:hidden) s'effondrent. Prix (display:flex; flex-wrap:wrap) perdent leur hiérarchie.</div>
+<div class="reco">→ Utiliser des balises sémantiques HTML pour l'ordre logique du contenu. Ne pas dépendre uniquement du CSS pour la structure.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">10.6 · Présentation · Nature des liens visible</div><div class="crit-sub">Thématique 10 · Élément transverse</div></div><span class="badge-mineur">Mineur</span></div>
+<p>Des éléments cliquables n'ont pas l'apparence de liens. Les liens du footer ne sont distinguables que par la couleur.</p>
+<div class="proof">CSS global : a { text-decoration: none; background-color: transparent; }. Bannière "Livraison gratuite / Livraison rapide / Retour gratuit" contient des liens invisibles.</div>
+<div class="reco">→ Ajouter un indicateur visuel visible au repos sur tous les liens (soulignement ou autre marqueur non basé uniquement sur la couleur).</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">11.9 · Formulaires · Intitulé des boutons</div><div class="crit-sub">Thématique 11 · Élément transverse</div></div><span class="badge-bloquant">Bloquant</span></div>
+<p>Les aria-labels des boutons de navigation sont rédigés en anglais sur un site entièrement en français.</p>
+<div class="proof">&lt;div role="button" aria-label="Previous"&gt; et &lt;div role="button" aria-label="Next"&gt;. Un lecteur d'écran francophone (JAWS, NVDA) lira "Previous" / "Next" sans comprendre la fonction.</div>
+<div class="reco">→ Traduire aria-label="Previous" en aria-label="Précédent" et aria-label="Next" en aria-label="Suivant".</div></div>
+
+<!-- PAGE ACCUEIL -->
+<div class="page-header">
+<div><div class="ph-t">Page 1 · Accueil</div><div class="ph-d">fr.aliexpress.com · 9 conformes · 6 non conformes</div></div>
+<div><div class="big">40 %</div><div class="lbl">taux NC</div></div>
+</div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">1.1 · Images · Alternative textuelle</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Les icônes fonctionnelles (logo Offres groupées, logo Deal du Jour) ont un attribut alt non descriptif.</p>
+<div class="proof">&lt;img height="24" width="24" class="nl_h3" alt="icon"&gt; — "icon" ne décrit pas la fonction de l'icône.</div>
+<div class="reco">→ Remplacer alt="icon" par une description fonctionnelle : alt="Offres groupées" ou alt="Deal du Jour".</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">7.1 · Scripts · Compatibilité technologies d'assistance</div></div><span class="badge-bloquant">Bloquant</span></div>
+<p>Les scripts de navigation du carrousel ne sont pas compatibles avec les technologies d'assistance. Les labels ARIA sont en anglais.</p>
+<div class="proof">&lt;div class="er_ez" tabindex="0" role="button" aria-label="Previous"&gt; et aria-label="Next". Un lecteur d'écran francophone lira "Previous" / "Next". Les div[role="button"] ne gèrent pas nativement Entrée/Espace.</div>
+<div class="reco">→ Traduire aria-label="Previous" en aria-label="Précédent". Utiliser des &lt;button&gt; natifs plutôt que des div avec role="button".</div></div>
+
+<div class="callout ok">Points conformes Accueil : 3.1 Couleurs · 6.1 Liens · 7.3 Scripts clavier · 8.5 Titre de page · 10.7 Prise de focus (partiel) · 12.8 Ordre tabulation · 12.9 Pas de piège clavier</div>
+
+<!-- PAGE PANIER -->
+<div class="page-header">
+<div><div class="ph-t">Page 2 · Panier</div><div class="ph-d">fr.aliexpress.com/store/basket · 6 conformes · 10 non conformes</div></div>
+<div><div class="big">63 %</div><div class="lbl">taux NC</div></div>
+</div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">1.1 · Images · Alternative textuelle</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Le contenu est entièrement rendu par React. Le HTML statique contient uniquement &lt;div id="root"&gt;&lt;/div&gt;. Les images ne peuvent pas être vérifiées depuis le HTML statique.</p>
+<div class="proof">&lt;div id="root"&gt;&lt;/div&gt; dans le source statique. Tout le DOM visuel est absent. Action requise : inspecter via DevTools sur le rendu live.</div>
+<div class="reco">→ S'assurer que toutes les images injectées dynamiquement par React ont un attribut alt pertinent. Mettre en place des tests axe-core sur le rendu live.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">3.1 · Couleurs · Information par couleur seule</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Les liens du footer sont distingués du texte uniquement par leur couleur. Le texte copyright a une opacité dégradante.</p>
+<div class="proof">CSS : .site-footer dd a { color: #999 } sur fond background-color: #e8e8e8 → ratio ≈ 2,1:1 (requis 4,5:1 AA). .footer-copywrite .container { opacity: .6 } → dégradation supplémentaire.</div>
+<div class="reco">→ Corriger : .site-footer dd a { color: #767676 } sur fond #e8e8e8 → ratio 4,54:1. Supprimer l'opacité de .6.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">7.1 · Scripts · Compatibilité AT</div></div><span class="badge-bloquant">Bloquant</span></div>
+<p>L'intégralité du panier est rendue via JavaScript. Sans JS : page vide, aucun bouton de paiement. Message fallback en anglais.</p>
+<div class="proof">&lt;noscript&gt;Your browser does not support JavaScript!&lt;/noscript&gt; — message en anglais sur un site français, aucun fallback utilisable.</div>
+<div class="reco">→ Traduire le message noscript en français. Prévoir un fallback HTML minimal permettant d'identifier la page.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">8.3 · Éléments obligatoires · Langue par défaut</div></div><span class="badge-majeur">Majeur</span></div>
+<p>La balise html du Panier n'a aucun attribut lang. Contrairement à l'Accueil (html lang="fr"), le Panier n'en a pas.</p>
+<div class="proof">ACCUEIL → Conforme : &lt;html lang="fr"&gt;. PANIER → NC : &lt;html&gt; sans attribut lang. Les lecteurs d'écran appliquent leur langue système par défaut.</div>
+<div class="reco">→ Ajouter lang="fr" sur la balise html du Panier. Correctif d'une ligne, déploiement en moins d'une heure.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">8.4 · Éléments obligatoires · Code de langue pertinent</div></div><span class="badge-mineur">Mineur · Facile à corriger</span></div>
+<p>Des passages en anglais sont présents sans attribut lang="en".</p>
+<div class="proof">&lt;noscript&gt;Your browser does not support JavaScript!&lt;/noscript&gt; · &lt;a href="..."&gt;Alibaba Group Website&lt;/a&gt; · window.recentlyviewedi18n.viewMoreAction = "View More" · shopnowAction = "Shop Now"</div>
+<div class="reco">→ Envelopper chaque passage en anglais avec lang="en". Traduire les variables JS en français.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">9.1 · Structuration · Hiérarchie des titres</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Aucun h1 dans le HTML statique. Le footer utilise des h5 sans h1 à h4 précédents. Balise HTML invalide détectée.</p>
+<div class="proof">&lt;dt&gt;&lt;h5&gt;Aide&lt;/h5&gt;&lt;/&gt;&lt;/dt&gt; — closing tag &lt;/&gt; invalide. Footer avec h5 sans aucun h1, h2, h3, h4 précédent.</div>
+<div class="reco">→ Corriger la balise HTML invalide. Structurer le footer avec des h2 pour chaque section et des ul/li pour les liens.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">10.7 · Présentation · Prise de focus visible</div></div><span class="badge-bloquant">Bloquant</span></div>
+<p>Le Panier bloque totalement le zoom sur mobile via le viewport. Un malvoyant ne peut pas agrandir la page pour accéder au bouton "Paiement".</p>
+<div class="proof">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/&gt; — user-scalable=no bloque le pinch-zoom. Critique sur une page transactionnelle.</div>
+<div class="reco">→ Supprimer user-scalable=no et maximum-scale=1.0 du viewport du Panier.</div></div>
+
+<!-- DEAL DU JOUR -->
+<div class="page-header">
+<div><div class="ph-t">Page 3 · Deal du Jour</div><div class="ph-d">fr.aliexpress.com/deals · 1 conforme · 13 non conformes · page la plus défaillante</div></div>
+<div><div class="big">93 %</div><div class="lbl">taux NC</div></div>
+</div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">1.1 · Images · Alternative textuelle</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Les flèches de navigation du carrousel sont des images de fond CSS. Elles ne peuvent porter aucun attribut alt. Les boutons sont totalement muets pour un lecteur d'écran.</p>
+<div class="proof">CSS : .arrowLeft_7d9984c9 { background-image: url(...J.png) } · .arrowRight_7d9984c9 { background-image: url(...U.png) } — boutons sans aria-label identifiable dans le HTML statique.</div>
+<div class="reco">→ Remplacer les background-image CSS par de vraies balises img avec alt, ou ajouter aria-label="Précédent" / aria-label="Suivant" sur les boutons de navigation.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">3.1 · Couleurs · Information par couleur seule</div></div><span class="badge-mineur">NC</span></div>
+<p>Les indicateurs de stock utilisent uniquement la couleur rouge. Le prix barré a un contraste insuffisant.</p>
+<div class="proof">CSS : .left_word_4cefc8dd { color: #e82139 } — "Plus que 3 !" en rouge sans texte alternatif non-colorimétrique. Prix barré : .ori_price_4cefc8dd { color: #979797 } sur fond blanc → ratio 2,85:1 (requis 4,5:1).</div>
+<div class="reco">→ Ajouter un texte explicite en complément de la couleur pour les alertes de stock. Corriger #979797 vers #767676 pour les prix barrés.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">7.1 · Scripts · Compatibilité AT</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Trois composants JavaScript majeurs sont inaccessibles : compte à rebours, boutons carrousel, onglets catégorie.</p>
+<div class="proof">1. Compte à rebours sans role="timer" ni aria-live. 2. Flèches = background-image CSS sans aria-label. 3. Onglets (.tabItem_75d1f1fe) sans role="tab", aria-selected, aria-controls.</div>
+<div class="reco">→ Ajouter role="timer" + aria-live="polite" sur le compte à rebours. Implémenter le pattern WAI-ARIA Tabs. Ajouter aria-label sur les boutons de navigation.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">7.3 · Scripts · Contrôle clavier</div></div><span class="badge-bloquant">Bloquant</span></div>
+<p>Le carrousel, les onglets et les boutons ne sont pas navigables au clavier. Aggravé par la suppression totale du focus visible.</p>
+<div class="proof">Directement lié à 7.1 + :focus { outline: 0 }. Carrousel, onglets et boutons "Ajouter au panier" non navigables au clavier de façon cohérente.</div>
+<div class="reco">→ Implémenter la navigation clavier sur tous les composants. Les onglets doivent être navigables avec les flèches directionnelles (pattern WAI-ARIA Tabs).</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">8.3 · Éléments obligatoires · Langue par défaut</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Aucun attribut lang. La configuration interne déclare "en_US" alors que la page est en français.</p>
+<div class="proof">HTML : aucun attribut lang sur &lt;html&gt;. jswindow.g_config.language = "en_US" — les synthèses vocales utiliseront leur langue système par défaut.</div>
+<div class="reco">→ Ajouter lang="fr" sur la balise html. Corriger g_config.language = "fr_FR".</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">9.1 · Structuration · Hiérarchie des titres</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Les "titres" sont implémentés en div CSS stylisées. Aucune balise sémantique h1 à h6 n'est présente.</p>
+<div class="proof">CSS : .mainTitle_ab1e81d7 { font-size: 48px; font-weight: 700 } · .mainTitle_5df163e8 { font-size: 40px } · .AUC-PC-main-title { font-size: 32px } — tous appliqués à des div, pas à des balises sémantiques.</div>
+<div class="reco">→ Remplacer les div.mainTitle par des balises h1, h2, h3 appropriées.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">10.6 · Présentation · Nature des liens visible</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Les liens ne sont distinguables du texte environnant qu'au survol. Aucun soulignement au repos.</p>
+<div class="proof">CSS : a { text-decoration: none; } + a { color: #06c; text-decoration: none; } a:hover { color: #f90; text-decoration: underline; } — soulignement uniquement au survol.</div>
+<div class="reco">→ Ajouter text-decoration: underline au repos sur tous les liens contextuels.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">10.7 · Présentation · Prise de focus visible</div></div><span class="badge-bloquant">Bloquant · Violation la plus grave de l'audit</span></div>
+<p>Le Deal du Jour supprime TOTALEMENT l'indicateur de focus sur tous les éléments interactifs. Un utilisateur clavier est complètement aveugle sur sa position dans la page.</p>
+<div class="proof">CSS reset global : :focus { outline: 0; } — contrairement à l'Accueil (:focus-visible { outline: 2px solid #005fcc }), le Deal du Jour supprime totalement l'outline sur TOUS les éléments sans aucun correctif.</div>
+<div class="reco">→ Supprimer :focus { outline: 0 } ou remplacer par :focus-visible { outline: 2px solid #005fcc; outline-offset: 2px }. Correction la plus urgente de la page.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">12.8 · Navigation · Ordre de tabulation</div></div><span class="badge-mineur">Mineur</span></div>
+<p>La navigation par onglets de catégories n'est pas structurée avec les rôles ARIA appropriés.</p>
+<div class="proof">CSS : .tabItem_75d1f1fe { height: 44px } sans role="tablist", role="tab", aria-selected — ordre de tabulation incohérent avec la présentation visuelle.</div>
+<div class="reco">→ Implémenter le pattern WAI-ARIA Tabs complet. Navigation entre onglets via les flèches directionnelles.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">12.9 · Navigation · Pas de piège clavier</div></div><span class="badge-majeur">Majeur</span></div>
+<p>Aucun lien d'évitement. Un utilisateur clavier doit traverser l'intégralité du header avant d'atteindre le contenu des deals.</p>
+<div class="proof">Aucun skip to content identifiable dans le HTML statique. NC identique sur toutes les pages. Plusieurs dizaines d'éléments tabulables avant le contenu principal.</div>
+<div class="reco">→ Ajouter un lien d'évitement dans le template header commun : &lt;a href="#main-content" class="skip-link"&gt;Aller au contenu principal&lt;/a&gt;.</div></div>
+
+<!-- PAGE PRODUIT -->
+<div class="page-header">
+<div><div class="ph-t">Page 4 · Page Produit</div><div class="ph-d">Fiche produit · 8 conformes · 8 non conformes</div></div>
+<div><div class="big">50 %</div><div class="lbl">taux NC</div></div>
+</div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">1.1 · Images · Alternative textuelle</div></div><span class="badge-mineur">Mineur</span></div>
+<p>6 images produit dans les données JS, injectées dynamiquement sans balise img visible dans le HTML statique.</p>
+<div class="proof">JS : "imagePathList": [ "https://ae01.alicdn.com/kf/S858a07e5c8cd422787112dc1c2c8a888S.jpg", ... ] — images injectées sans alt dans le HTML statique. Pattern NC probable (alt="" vide ou générique).</div>
+<div class="reco">→ Vérifier via DevTools que toutes les images produit ont un alt descriptif sur le rendu live.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">4.1 · Multimédia · Transcription ou audiodescription</div></div><span class="badge-mineur">NC</span></div>
+<p>Une vidéo de présentation produit (6 secondes) est présente. Aucune transcription ni audiodescription.</p>
+<div class="proof">Vidéo de présentation produit (6 secondes) sans transcription textuelle ni audiodescription. Contenu visuel inaccessible aux utilisateurs non-voyants.</div>
+<div class="reco">→ Ajouter une transcription textuelle ou une audiodescription pour la vidéo produit.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">8.3 · Éléments obligatoires · Langue par défaut</div></div><span class="badge-majeur">Majeur · Régression critique</span></div>
+<p>La page produit est la seule à ne pas déclarer la langue. Régression par rapport à l'Accueil ET au Panier.</p>
+<div class="proof">&lt;!DOCTYPE html&gt;&lt;html&gt; — aucun attribut lang. Accueil : html lang="fr". Panier : html sans lang. Page produit : html sans lang. jswindow.g_config.language = "en_US" aggrave la situation.</div>
+<div class="reco">→ Ajouter lang="fr" sur toutes les pages, notamment les fiches produit (les plus visitées).</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">8.5 · Éléments obligatoires · Titre de page</div></div><span class="badge-bloquant">Bloquant · Non-conformité la plus grave de la page</span></div>
+<p>Le titre de page est complètement vide. Les lecteurs d'écran ne peuvent pas identifier la page. Les utilisateurs aveugles naviguant entre onglets ne lisent rien.</p>
+<div class="proof">&lt;title&gt;&lt;/title&gt; — vide. Le og:title contient "Coque de téléphone tendance en silicone gris..." mais cette méta n'est pas accessible aux AT. Rempli par JS au runtime → NC car invalide au chargement initial.</div>
+<div class="reco">→ Remplir le &lt;title&gt; côté serveur avec le nom du produit. Ne pas dépendre du JS. Exemple : &lt;title&gt;Coque silicone rose iPhone 17 Pro · AliExpress&lt;/title&gt;.</div></div>
+
+<div class="crit"><div class="crit-head"><div><div class="crit-name">12.8 + 12.9 · Navigation · Liens d'évitement</div></div><span class="badge-bloquant">Bloquant</span></div>
+<p>Même absence de liens d'évitement que les autres pages. NC cohérent sur toutes les pages de l'audit.</p>
+<div class="proof">Pas de skip to content dans le HTML statique. Même footer que les autres pages. Cohérent avec le NC observé sur l'Accueil et le Panier.</div>
+<div class="reco">→ Un seul lien d'évitement dans le template header commun résout ce NC sur toutes les pages simultanément.</div></div>
+
+<div class="callout ok">Points conformes Page Produit : 3.1 Couleurs · 6.1 Liens · 7.1 Scripts AT · 7.3 Scripts clavier · 8.5 Titre (transverse) · 10.3 Compréhensible sans CSS · 10.6 Nature des liens · 10.7 Prise de focus</div>
+
+<hr class="divider">
+<!-- 06 HEURISTIQUES -->
+<h1><span class="num">06</span>Analyse Bastien &amp; Scapin × Nielsen</h1>
+<div class="scores s4">
+<div class="sc sc-red"><div class="n">12</div><div class="l">Accueil /40</div></div>
+<div class="sc sc-red"><div class="n">11</div><div class="l">Panier /40</div></div>
+<div class="sc sc-red"><div class="n">9</div><div class="l">Deal du Jour /40</div></div>
+<div class="sc sc-orange"><div class="n">17</div><div class="l">Page Produit /40</div></div>
+</div>
+<table>
+<tr><th>Critère B&amp;S</th><th>Heuristique Nielsen</th><th>Accueil</th><th>Panier</th><th>Deal J.</th><th>Fiche</th><th>Moy.</th></tr>
+<tr><td>Guidage</td><td>H1 Visibilité du statut</td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-orange">1,8</span></td></tr>
+<tr><td>Charge de travail</td><td>H8 Design minimaliste</td><td><span class="tag tag-red">0</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-red">0</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-red">0,8</span></td></tr>
+<tr><td>Contrôle explicite</td><td>H3 Liberté utilisateur</td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-red">1,5</span></td></tr>
+<tr><td>Adaptabilité</td><td>H7 Flexibilité</td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-orange">1,8</span></td></tr>
+<tr><td>Gestion des erreurs</td><td>H5 Prévention</td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-green">3</span></td><td><span class="tag tag-red">1,5</span></td></tr>
+<tr><td>Cohérence</td><td>H4 Standards</td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-red">1,3</span></td></tr>
+<tr><td>Signifiance des codes</td><td>H2 Monde réel</td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-green">3</span></td><td><span class="tag tag-green">3</span></td><td><span class="tag tag-orange">2,5</span></td></tr>
+<tr><td>Compatibilité</td><td>H2 bis Contexte</td><td><span class="tag tag-orange">2</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-red">1</span></td><td><span class="tag tag-green">3</span></td><td><span class="tag tag-orange">1,8</span></td></tr>
+<tr><td><strong>Total / 40</strong></td><td></td><td><span class="tag tag-red">12</span></td><td><span class="tag tag-red">11</span></td><td><span class="tag tag-red">9</span></td><td><span class="tag tag-orange">17</span></td><td><span class="tag tag-red">49 / 160</span></td></tr>
+</table>
+
+<h2>Détail des principaux problèmes heuristiques</h2>
+
+<h3>Charge de travail · H8 Minimalisme · 0,8/5</h3>
+<ul class="pts"><li class="ko"><span class="ico">✗</span><span>100+ produits scrollables dès l'Accueil, surcharge cognitive extrême</span></li><li class="ko"><span class="ico">✗</span><span>4 à 6 badges colorés par vignette (Choice, %OFF, Offre bienvenue, Deal du jour)</span></li><li class="ko"><span class="ico">✗</span><span>Sections sans hiérarchie claire (Offres groupées, Deal du Jour, Vous aimerez aussi)</span></li><li class="ko"><span class="ico">✗</span><span>Description produit absente au-dessus de la ligne de flottaison sur la fiche produit</span></li><li class="ok"><span class="ico">✓</span><span>Bloc action (prix, variantes, CTA) bien groupé sur la fiche produit</span></li></ul>
+<div class="reco">→ Max 15-20 éléments above the fold. 2 badges maximum par card. Lien ancre "Voir la description ↓" sur la fiche produit.</div>
+
+<h3>Contrôle explicite · H3 Liberté · 1,5/5</h3>
+<ul class="pts"><li class="ok"><span class="ico">✓</span><span>Barre de recherche visible et accessible en permanence</span></li><li class="ok"><span class="ico">✓</span><span>Deux CTA distincts sur la fiche produit (Acheter maintenant / Ajouter au panier)</span></li><li class="ko"><span class="ico">✗</span><span>Panier vide sans mode invité : connexion obligatoire avant tout accès</span></li><li class="ko"><span class="ico">✗</span><span>Focus totalement supprimé sur le Deal du Jour (:focus { outline: 0 })</span></li><li class="ko"><span class="ico">✗</span><span>Zoom mobile bloqué sur le Panier (user-scalable=no)</span></li></ul>
+<div class="reco">→ Guest checkout : panier sans connexion, compte post-achat. Supprimer :focus{outline:0} sur le Deal du Jour. Supprimer user-scalable=no.</div>
+
+<h3>Cohérence · H4 Standards · 1,3/5</h3>
+<ul class="pts"><li class="ok"><span class="ico">✓</span><span>Structure générale (header, nav, grille, footer) respecte les conventions e-commerce</span></li><li class="ko"><span class="ico">✗</span><span>aria-labels en anglais (Previous/Next) sur un site en français</span></li><li class="ko"><span class="ico">✗</span><span>Focus visible sur l'Accueil (partiel) mais totalement absent sur le Deal du Jour</span></li><li class="ko"><span class="ico">✗</span><span>lang="fr" présent sur l'Accueil, absent sur Panier et Page Produit</span></li></ul>
+<div class="reco">→ Comportement de focus identique sur toutes les pages. Langue déclarée systématiquement. Tous les aria-labels en français.</div>
+
+<hr class="divider">
+<!-- 07 PERSONAS -->
+<h1><span class="num">07</span>Personas utilisateurs</h1>
+<div class="persona-card">
+<div class="persona-name">Sophie Martin · 27 ans</div>
+<table><tr><td style="width:110px;color:#9CA3AF;font-size:12px;font-weight:500">Profil</td><td style="font-size:13px">Graphiste freelance · Paris · très à l'aise avec le digital · 100 % mobile</td></tr>
+<tr><td style="color:#9CA3AF;font-size:12px;font-weight:500">Fréquence</td><td style="font-size:13px">2-3 achats/mois · gadgets, accessoires, décoration</td></tr>
+<tr><td style="color:#9CA3AF;font-size:12px;font-weight:500">Frustrations</td><td style="font-size:13px">Surcharge visuelle de l'Accueil · 4 niveaux de prix superposés · title vide sur la fiche produit (partage impossible dans les favoris)</td></tr></table>
+<p style="font-size:12px;margin-top:.75rem;color:#9CA3AF;font-style:italic">Scénario : Sophie clique sur un produit Deal du Jour, veut revenir au catalogue. Perte de position dans le scroll infini. Elle ne retrouve pas le produit. Abandonne.</p>
+</div>
+<div class="persona-card">
+<div class="persona-name">Jean-Pierre Dubois · 54 ans</div>
+<table><tr><td style="width:110px;color:#9CA3AF;font-size:12px;font-weight:500">Profil</td><td style="font-size:13px">Artisan électricien · Lyon · usage modéré · smartphone Android · légère réduction de la mobilité main droite</td></tr>
+<tr><td style="color:#9CA3AF;font-size:12px;font-weight:500">Fréquence</td><td style="font-size:13px">1 achat/mois · pièces spécifiques et petits outillages</td></tr>
+<tr><td style="color:#9CA3AF;font-size:12px;font-weight:500">Frustrations</td><td style="font-size:13px">Focus totalement supprimé sur le Deal du Jour · zoom bloqué sur le Panier · lecteur d'écran qui lit "Previous/Next" en anglais · page panier vide sans explication accessible</td></tr></table>
+<p style="font-size:12px;margin-top:.75rem;color:#9CA3AF;font-style:italic">Scénario : Jean-Pierre navigue au clavier sur le Deal du Jour. Focus totalement invisible. Il ne sait pas où il se trouve dans la page. Abandonne vers Amazon.</p>
+</div>
+
+<hr class="divider">
+<!-- 08 BENCHMARK -->
+<h1><span class="num">08</span>Benchmark concurrentiel</h1>
+<table><tr><th>Critère</th><th>AliExpress</th><th>Amazon</th><th>Cdiscount</th><th>Temu</th><th>Wish</th></tr>
+<tr><td>Page d'accueil</td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-green">★★★★☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-red">★★☆☆☆</span></td></tr>
+<tr><td>Navigation</td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-green">★★★★★</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-red">★★☆☆☆</span></td></tr>
+<tr><td>Fiche produit</td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-green">★★★★★</span></td><td><span class="tag tag-green">★★★★☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-red">★★☆☆☆</span></td></tr>
+<tr><td>Tunnel d'achat</td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-green">★★★★★</span></td><td><span class="tag tag-green">★★★★☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td></tr>
+<tr><td>Accessibilité RGAA</td><td><span class="tag tag-red">★☆☆☆☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-red">★☆☆☆☆</span></td></tr>
+<tr><td>Mobile</td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-green">★★★★★</span></td><td><span class="tag tag-green">★★★★☆</span></td><td><span class="tag tag-green">★★★★☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td></tr>
+<tr><td>RGPD</td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-orange">★★★☆☆</span></td><td><span class="tag tag-red">★★☆☆☆</span></td><td><span class="tag tag-red">★★☆☆☆</span></td></tr>
+<tr><td><strong>Score / 40</strong></td><td><span class="tag tag-red">14</span></td><td><span class="tag tag-green">34</span></td><td><span class="tag tag-blue">26</span></td><td><span class="tag tag-orange">23</span></td><td><span class="tag tag-red">14</span></td></tr></table>
+<div class="callout note">AliExpress est le seul site audité où le focus clavier est totalement supprimé sur une page (Deal du Jour). Cette violation est absente chez tous les concurrents et aggrave singulièrement son score accessibilité.</div>
+
+<hr class="divider">
+<!-- 09 SWOT -->
+<h1><span class="num">09</span>SWOT UX</h1>
+<div class="swot">
+<div class="swot-box sf"><div class="swot-title">Forces</div><ul><li>Catalogue 100 M+ références imbattable</li><li>Prix ultra-compétitifs · livraison gratuite Choice</li><li>Protection acheteur et avis vérifiés</li><li>Notoriété établie depuis 2010</li></ul></div>
+<div class="swot-box sw"><div class="swot-title">Faiblesses</div><ul><li>0 % conformité RGAA · 5 critères bloquants</li><li>Focus clavier supprimé sur Deal du Jour</li><li>&lt;title&gt; vide sur la page produit</li><li>lang manquant sur Panier et Page Produit</li><li>Zoom mobile bloqué sur le Panier</li><li>Rendu 100% CSR · HTML statique vide</li></ul></div>
+<div class="swot-box so"><div class="swot-title">Opportunités</div><ul><li>8 Quick Wins déployables en une journée</li><li>SSR : améliore accessibilité ET référencement</li><li>DSA 2025 : obligation de transparence algorithmique</li><li>IA générative : amélioration des traductions</li></ul></div>
+<div class="swot-box st"><div class="swot-title">Menaces</div><ul><li>Temu : meilleure UX, prix comparables</li><li>DSA 2025 : risque d'amendes accessibilité</li><li>Défiance croissante envers plateformes chinoises</li><li>Amazon : standard de référence difficile à égaler</li></ul></div>
+</div>
+
+<hr class="divider">
+<!-- 10 PROBLÈMES CRITIQUES -->
+<h1><span class="num">10</span>Synthèse des problèmes critiques</h1>
+<table><tr><th>#</th><th>Problème</th><th>Page(s)</th><th>Gravité</th><th>Preuve directe</th></tr>
+<tr><td>1</td><td>Focus clavier totalement supprimé</td><td>Deal du Jour</td><td><span class="tag tag-red">Bloquant</span></td><td>:focus { outline: 0 }</td></tr>
+<tr><td>2</td><td>Zoom mobile bloqué</td><td>Panier</td><td><span class="tag tag-red">Bloquant</span></td><td>viewport user-scalable=no</td></tr>
+<tr><td>3</td><td>&lt;title&gt; vide sur la page produit</td><td>Page Produit</td><td><span class="tag tag-red">Bloquant</span></td><td>&lt;title&gt;&lt;/title&gt;</td></tr>
+<tr><td>4</td><td>Panier entièrement en JS, fallback anglais</td><td>Panier</td><td><span class="tag tag-red">Bloquant</span></td><td>noscript en anglais</td></tr>
+<tr><td>5</td><td>aria-label="Previous/Next" en anglais</td><td>Accueil + Panier</td><td><span class="tag tag-red">Bloquant</span></td><td>aria-label HTML</td></tr>
+<tr><td>6</td><td>Images produit sans alt descriptif</td><td>Toutes</td><td><span class="tag tag-orange">Majeur</span></td><td>alt="icon" dans HTML</td></tr>
+<tr><td>7</td><td>lang manquant sur Panier et Page Produit</td><td>Panier · Produit</td><td><span class="tag tag-orange">Majeur</span></td><td>&lt;html&gt; sans lang</td></tr>
+<tr><td>8</td><td>Contraste footer #999 sur #e8e8e8 (ratio 2,1:1)</td><td>Panier</td><td><span class="tag tag-orange">Majeur</span></td><td>CSS .site-footer dd a</td></tr>
+<tr><td>9</td><td>Scripts AT non accessibles (compte à rebours, onglets)</td><td>Deal du Jour</td><td><span class="tag tag-orange">Majeur</span></td><td>CSS onglets sans ARIA</td></tr>
+<tr><td>10</td><td>Skip links absents sur toutes les pages</td><td>Toutes</td><td><span class="tag tag-orange">Majeur</span></td><td>Absent du HTML statique</td></tr>
+<tr><td>11</td><td>Prix barrés #979797 (ratio 2,85:1)</td><td>Deal du Jour</td><td><span class="tag tag-blue">Mineur</span></td><td>CSS .ori_price_4cefc8dd</td></tr>
+<tr><td>12</td><td>Hiérarchie de titres cassée (div au lieu de h1)</td><td>Toutes</td><td><span class="tag tag-blue">Mineur</span></td><td>CSS .mainTitle au lieu H1</td></tr></table>
+
+<hr class="divider">
+<!-- 11 MATRICE DE PRIORISATION -->
+<h1><span class="num">11</span>Matrice de priorisation</h1>
+<p style="font-size:12px;color:#9CA3AF;margin-bottom:.75rem">Score = Impact (1→5) × (6 − Effort). Plus le score est élevé, plus la priorité est haute.</p>
+<table><tr><th>#</th><th>Action</th><th>Impact</th><th>Effort</th><th>Score</th><th>Horizon</th><th>Type</th></tr>
+<tr><td>R1</td><td>Supprimer :focus{outline:0} sur Deal du Jour</td><td>5</td><td>1</td><td><strong>25</strong></td><td>&lt; 1h</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R2</td><td>Ajouter lang="fr" sur Panier et Page Produit</td><td>5</td><td>1</td><td><strong>25</strong></td><td>&lt; 1h</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R3</td><td>Remplir &lt;title&gt; côté serveur sur Page Produit</td><td>5</td><td>1</td><td><strong>25</strong></td><td>&lt; 1h</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R4</td><td>Supprimer user-scalable=no du viewport Panier</td><td>5</td><td>1</td><td><strong>25</strong></td><td>&lt; 1h</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R5</td><td>Traduire aria-labels en français (Précédent/Suivant)</td><td>5</td><td>1</td><td><strong>25</strong></td><td>&lt; 1h</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R6</td><td>Corriger couleur footer : #999 → #767676</td><td>4</td><td>1</td><td><strong>20</strong></td><td>&lt; 1h</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R7</td><td>Ajouter skip links dans le template header</td><td>4</td><td>1</td><td><strong>20</strong></td><td>1 jour</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R8</td><td>Corriger alt="icon" → alt descriptif sur icônes</td><td>5</td><td>2</td><td><strong>20</strong></td><td>1 semaine</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R9</td><td>Traduire message noscript en français</td><td>3</td><td>1</td><td><strong>15</strong></td><td>&lt; 1h</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R10</td><td>Ajouter role="timer" + aria-live sur compte à rebours</td><td>3</td><td>1</td><td><strong>15</strong></td><td>1 jour</td><td><span class="tag tag-green">QW</span></td></tr>
+<tr><td>R11</td><td>Implémenter pattern WAI-ARIA Tabs sur Deal du Jour</td><td>5</td><td>3</td><td><strong>15</strong></td><td>1 mois</td><td><span class="tag tag-blue">MT</span></td></tr>
+<tr><td>R12</td><td>Panier mode invité (guest checkout)</td><td>5</td><td>3</td><td><strong>15</strong></td><td>1 mois</td><td><span class="tag tag-blue">MT</span></td></tr>
+<tr><td>R13</td><td>Alt descriptifs sur toutes les images produit</td><td>5</td><td>3</td><td><strong>15</strong></td><td>1 mois</td><td><span class="tag tag-blue">MT</span></td></tr>
+<tr><td>R14</td><td>Corriger hiérarchie h1 → h2 → h3 sur toutes les pages</td><td>4</td><td>4</td><td><strong>8</strong></td><td>3 mois</td><td><span class="tag tag-blue">MT</span></td></tr>
+<tr><td>R15</td><td>Adopter rendu SSR (Next.js)</td><td>5</td><td>5</td><td><strong>5</strong></td><td>6 mois</td><td><span class="tag tag-gray">LT</span></td></tr></table>
+<p style="font-size:12px;color:#9CA3AF;margin-top:.5rem">QW = Quick Win · MT = Moyen terme · LT = Long terme</p>
+<div class="callout ok">Les 9 Quick Wins R1 à R10 sont tous des modifications d'une ligne de code ou moins. Déployables en une demi-journée, ils éliminent les 5 critères "Bloquants" et améliorent immédiatement l'expérience de millions d'utilisateurs.</div>
+
+<hr class="divider">
+<!-- 12 RECOMMANDATIONS -->
+<h1><span class="num">12</span>Recommandations</h1>
+<h2>Priorité absolue · déploiement en moins d'une journée</h2>
+<ul class="recomm">
+<li><strong>Supprimer :focus{outline:0} sur le Deal du Jour</strong> · remplacer par :focus-visible{outline:2px solid #005fcc; outline-offset:2px}.</li>
+<li><strong>Ajouter lang="fr" sur toutes les pages</strong> · &lt;html lang="fr"&gt; sur le Panier et la Page Produit. Une ligne, déploiement en 1h.</li>
+<li><strong>Remplir le &lt;title&gt; côté serveur</strong> · sur la page produit, générer le titre depuis le nom produit SSR.</li>
+<li><strong>Supprimer user-scalable=no du viewport Panier</strong> · retirer maximum-scale=1.0 et user-scalable=no.</li>
+<li><strong>Traduire tous les aria-labels en français</strong> · aria-label="Précédent" et aria-label="Suivant".</li>
+<li><strong>Corriger la couleur footer</strong> · .site-footer dd a { color: #767676 } sur fond #e8e8e8 → ratio 4,54:1, conforme AA.</li>
+<li><strong>Ajouter un lien d'évitement</strong> · &lt;a href="#main-content" class="skip-link"&gt;Aller au contenu principal&lt;/a&gt; dans le template header commun.</li>
+</ul>
+<h2>Moyen terme · 1 à 3 mois</h2>
+<ul class="recomm">
+<li>Implémenter le pattern WAI-ARIA Tabs complet sur le Deal du Jour.</li>
+<li>Ajouter role="timer" et aria-live="polite" sur le compte à rebours.</li>
+<li>Corriger les alt des images produit sur le rendu live (audit axe-core).</li>
+<li>Implémenter le guest checkout : panier sans connexion.</li>
+<li>Corriger la hiérarchie des titres sur toutes les pages.</li>
+</ul>
+<h2>Long terme · refonte structurelle</h2>
+<ul class="recomm">
+<li>Adopter le rendu côté serveur (SSR / Next.js) pour title, h1, images alt. Améliore accessibilité ET référencement simultanément.</li>
+<li>Design system avec tokens couleur WCAG-conformes, aria-labels en français, composants accessibles réutilisables.</li>
+<li>Réduction densité Accueil et Deal du Jour : max 15-20 éléments above the fold.</li>
+</ul>
+
+<hr class="divider">
+<!-- 13 CONCLUSION -->
+<h1><span class="num">13</span>Conclusion stratégique</h1>
+<p>Cet audit révèle une situation paradoxale : AliExpress est l'un des sites les plus visités de France, et pourtant certaines de ses pages présentent des violations d'accessibilité qu'une demi-journée de développement suffirait à corriger.</p>
+<div class="scores s3" style="margin-top:1.25rem">
+<div class="sc sc-red"><div class="n">0 %</div><div class="l">Conformité RGAA</div></div>
+<div class="sc sc-red"><div class="n">5</div><div class="l">Critères bloquants</div></div>
+<div class="sc sc-orange"><div class="n">9</div><div class="l">Quick Wins &lt; 1 jour</div></div>
+</div>
+<div class="callout" style="margin-top:1.25rem">Le problème central est architectural : un rendu 100 % côté client (CSR) avec HTML statique quasi-vide aggrave mécaniquement tous les critères d'accessibilité. La migration vers le rendu côté serveur (SSR) est le chantier le plus impactant. Elle résoudrait simultanément les problèmes de title vide, hiérarchie de titres, performance et référencement.</div>
+
+<div class="footer">
+Lisa Ottonelli · École Supérieure du Digital · M1-2 User Experience · RNCP 36987 · Mai 2025<br>
+Rapport ARA : ara.numerique.gouv.fr · référence WiRVe9RjXv-6se7pKNK62
+</div>
+</div>
+</body>
+</html>
